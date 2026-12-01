@@ -5,6 +5,9 @@ namespace Silvestre.App.Web.Tests;
 
 public class ProjectsPageTests
 {
+    // Shared by the home-page absence check and the projects-page presence check, so the former cannot pass vacuously.
+    private const string BolinhaName = "Bolinha Interativa";
+
     private static WebApplicationFactory<Program> Create() =>
         new WebApplicationFactory<Program>().WithWebHostBuilder(b => b.UseContentRoot(FindContentRoot()));
 
@@ -32,9 +35,9 @@ public class ProjectsPageTests
     }
 
     [Theory]
-    [InlineData("/projects", "Open the app")]
-    [InlineData("/pt/projects", "Abrir a aplicação")]
-    public async Task Projects_page_links_the_two_apps_in_order(string path, string label)
+    [InlineData("/projects", "Open the app", "Open the app: interactive animations for Bolinha de Música songs")]
+    [InlineData("/pt/projects", "Abrir a aplicação", "Abrir a aplicação: animações interativas para canções da Bolinha de Música")]
+    public async Task Projects_page_links_the_two_apps_in_order(string path, string label, string bolinhaLinkText)
     {
         using var factory = Create();
         var html = await GetOk(factory.CreateClient(), path);
@@ -45,6 +48,9 @@ public class ProjectsPageTests
         Assert.Contains("data-umami-event-target=\"baby-play\"", html);
         Assert.Contains("data-umami-event-target=\"bolinha-play\"", html);
         Assert.Equal(2, Count(html, label));
+        Assert.Contains($">{BolinhaName}</h2>", html);
+        Assert.Contains($">{bolinhaLinkText} <span aria-hidden=\"true\">", html);
+        Assert.Contains($">{label} <span aria-hidden=\"true\">", html); // Baby Play keeps the shared label
 
         var ids = new[] { "planahead", "savvori", "homeos", "baby-play", "bolinha-play" }
             .Select(id => html.IndexOf($"id=\"{id}\"", StringComparison.Ordinal)).ToArray();
@@ -61,6 +67,6 @@ public class ProjectsPageTests
         var html = await GetOk(factory.CreateClient(), path);
 
         Assert.DoesNotContain("Baby Play", html);
-        Assert.DoesNotContain("Bolinha Interactiva", html);
+        Assert.DoesNotContain(BolinhaName, html);
     }
 }
