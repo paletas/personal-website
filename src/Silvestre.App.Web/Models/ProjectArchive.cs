@@ -11,7 +11,7 @@ using System.Text.Json;
 
 namespace Silvestre.App.Web.Models
 {
-    public record ProjectEntry(string Slug, string Title, string Tagline, int Order, string Kind, string Html, string? Url);
+    public record ProjectEntry(string Slug, string Title, string Tagline, int Order, string Kind, string Html, string? Url, string? LinkText);
 
     public record ProjectFacts(string Status, IReadOnlyList<string> Stack, string LastActive);
 
@@ -79,8 +79,11 @@ namespace Silvestre.App.Web.Models
                 else if (!url.StartsWith("https://", StringComparison.Ordinal))
                     throw new InvalidOperationException($"Project '{slug}' has a url that does not start with https://: {file}");
 
+                meta.TryGetValue("linkText", out var linkText);
+                if (string.IsNullOrWhiteSpace(linkText)) linkText = null;
+
                 target[slug] = new ProjectEntry(slug, title ?? slug, tagline ?? "", order,
-                    string.IsNullOrWhiteSpace(kind) ? "project" : kind, Markdown.ToHtml(doc, pipeline), url);
+                    string.IsNullOrWhiteSpace(kind) ? "project" : kind, Markdown.ToHtml(doc, pipeline), url, linkText);
             }
         }
 
