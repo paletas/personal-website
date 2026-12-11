@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3"
   },
   "scripts": {
@@ -15,8 +15,8 @@
     "vendor": "node -e \"const fs=require('fs');fs.mkdirSync('wwwroot/vendor/fonts',{recursive:true});for(const p of ['geist','geist-mono']){fs.copyFileSync('node_modules/@fontsource-variable/'+p+'/files/'+p+'-latin-wght-normal.woff2','wwwroot/vendor/fonts/'+p+'-latin-wght-normal.woff2')}\""
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/geist-mono": "^5.3.0"
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1"
   },
   "overrides": {
     "@tailwindcss/typography": {
