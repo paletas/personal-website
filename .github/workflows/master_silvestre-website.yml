@@ -67,5 +67,5 @@ jobs:
         file: src/Silvestre.App.Web/Dockerfile
         push: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev' }}
         tags: ${{ steps.tags.outputs.DOCKER_TAGS }}
-        no-cache: ${{ inputs.no_cache }}
+        no-cache: ${{ inputs.no_cache == true || inputs.no_cache == 'true' }}
 
