@@ -9,6 +9,12 @@ on:
       - master
       - dev
   workflow_dispatch:
+    inputs:
+      no_cache:
+        description: Disable Docker layer cache
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   build:
@@ -61,4 +67,5 @@ jobs:
         file: src/Silvestre.App.Web/Dockerfile
         push: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev' }}
         tags: ${{ steps.tags.outputs.DOCKER_TAGS }}
+        no-cache: ${{ inputs.no_cache }}
 
