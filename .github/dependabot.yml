@@ -1,4 +1,4 @@
-# Public site: Dependabot version updates every other day (06:00 Lisbon). PRs go to dev; minor/patch grouped per ecosystem.
+# Public site: Dependabot version updates once a week (Monday 06:00 Lisbon). PRs go to dev; minor/patch grouped per ecosystem.
 # npm (Tailwind CSS, charts.css) is built into the Docker image and tracked here.
 # Security fixes are raised by Dependabot separately and are not limited by this schedule.
 version: 2
@@ -7,8 +7,9 @@ updates:
     directories: ["/src/*"]
     target-branch: dev
     schedule:
-      interval: cron
-      cronjob: "0 6 */2 * *"
+      interval: weekly
+      day: monday
+      time: "06:00"
       timezone: Europe/Lisbon
     open-pull-requests-limit: 5
     groups:
@@ -19,8 +20,9 @@ updates:
     directory: "/src/Silvestre.App.Web"
     target-branch: dev
     schedule:
-      interval: cron
-      cronjob: "0 6 */2 * *"
+      interval: weekly
+      day: monday
+      time: "06:00"
       timezone: Europe/Lisbon
     open-pull-requests-limit: 5
     groups:
@@ -31,28 +33,40 @@ updates:
     directory: "/"
     target-branch: dev
     schedule:
-      interval: cron
-      cronjob: "0 6 */2 * *"
+      interval: weekly
+      day: monday
+      time: "06:00"
       timezone: Europe/Lisbon
     open-pull-requests-limit: 5
+    groups:
+      dotnet-sdk-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: docker
     directories: ["/src/Silvestre.App.Web"]
     target-branch: dev
     schedule:
-      interval: cron
-      cronjob: "0 6 */2 * *"
+      interval: weekly
+      day: monday
+      time: "06:00"
       timezone: Europe/Lisbon
     open-pull-requests-limit: 5
+    groups:
+      docker-minor-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
 
   - package-ecosystem: github-actions
     directory: "/"
     target-branch: dev
     schedule:
-      interval: cron
-      cronjob: "0 6 */2 * *"
+      interval: weekly
+      day: monday
+      time: "06:00"
       timezone: Europe/Lisbon
     open-pull-requests-limit: 5
     groups:
-      actions:
+      github-actions-minor-patch:
         patterns: ["*"]
+        update-types: [minor, patch]
