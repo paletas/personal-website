@@ -28,7 +28,7 @@ dotnet run -c Release --urls http://localhost:5080
 dotnet build Silvestre.sln -c Release
 ```
 
-The `pr-check` workflow builds the production image and runs a smoke test against the running site on every pull request.
+The `pr-check` workflow builds the production image, runs a smoke test against the running site and runs `dotnet test tests/Silvestre.App.Web.Tests` on every pull request.
 
 ## Content
 

@@ -62,3 +62,23 @@ jobs:
       - name: Container logs
         if: failure()
         run: docker logs smoke || true
+
+  pr-check:
+    # Required status check: the unit tests, and it fails unless the image smoke passed too.
+    needs: [smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Require build + smoke
+        if: needs.smoke.result != 'success'
+        run: exit 1
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Test
+        run: dotnet test tests/Silvestre.App.Web.Tests -c Release
