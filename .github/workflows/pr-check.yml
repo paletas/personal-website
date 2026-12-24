@@ -5,7 +5,7 @@ name: PR check
 
 on:
   pull_request:
-    branches: [dev, master]
+    branches: [dev, develop, master, main]
 
 permissions:
   contents: read

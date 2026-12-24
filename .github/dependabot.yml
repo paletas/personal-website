@@ -5,7 +5,6 @@ version: 2
 updates:
   - package-ecosystem: nuget
     directories: ["/src/*"]
-    target-branch: dev
     schedule:
       interval: weekly
       day: monday
@@ -18,7 +17,6 @@ updates:
 
   - package-ecosystem: npm
     directory: "/src/Silvestre.App.Web"
-    target-branch: dev
     schedule:
       interval: weekly
       day: monday
@@ -31,7 +29,6 @@ updates:
 
   - package-ecosystem: dotnet-sdk
     directory: "/"
-    target-branch: dev
     schedule:
       interval: weekly
       day: monday
@@ -45,7 +42,6 @@ updates:
 
   - package-ecosystem: docker
     directories: ["/src/Silvestre.App.Web"]
-    target-branch: dev
     schedule:
       interval: weekly
       day: monday
@@ -59,7 +55,6 @@ updates:
 
   - package-ecosystem: github-actions
     directory: "/"
-    target-branch: dev
     schedule:
       interval: weekly
       day: monday

@@ -7,7 +7,9 @@ on:
   push:
     branches:
       - master
+      - main
       - dev
+      - develop
   workflow_dispatch:
     inputs:
       no_cache:
@@ -36,7 +38,7 @@ jobs:
         version='${{ steps.version.outputs.project_version }}'
         majorminor=$(echo "$version" | cut -d. -f1,2)
         image=ghcr.io/paletas/personal-website
-        if [ "${{ github.ref }}" = "refs/heads/dev" ]; then
+        if [ "${{ github.ref }}" = "refs/heads/dev" ] || [ "${{ github.ref }}" = "refs/heads/develop" ]; then
           tags="$image:${version}dev,$image:${majorminor}dev,$image:beta"
         else
           tags="$image:$version,$image:$majorminor"
@@ -53,7 +55,7 @@ jobs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v4
     - name: Login to GitHub Container Registry
-      if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev'
+      if: github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/develop'
       uses: docker/login-action@v4
       with:
         registry: ghcr.io
@@ -65,7 +67,7 @@ jobs:
         context: .
         platforms: linux/amd64,linux/arm64/v8
         file: src/Silvestre.App.Web/Dockerfile
-        push: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev' }}
+        push: ${{ github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/develop' }}
         tags: ${{ steps.tags.outputs.DOCKER_TAGS }}
         no-cache: ${{ inputs.no_cache == true || inputs.no_cache == 'true' }}
 
