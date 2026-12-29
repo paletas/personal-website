@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1"
+    "@fontsource-variable/geist-mono": "^6.0.0"
   },
   "overrides": {
     "@tailwindcss/typography": {
